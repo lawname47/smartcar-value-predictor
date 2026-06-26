@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block title %}SMARTCAR VALUE PREDICTOR | Home{% endblock %}
+{% block content %}
+<section class="hero-video-section relative overflow-hidden">
+  <video
+    class="hero-bg-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+  >
+    <source src="{{ url_for('static', filename='videos/hero-car-animation.mp4') }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div class="hero-video-overlay"></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid min-h-[calc(100vh-90px)] items-center lg:grid-cols-[0.95fr_1.05fr]">
+      <div class="max-w-3xl py-24 sm:py-32">
+        <div class="mb-8 flex flex-wrap gap-3">
+          <span class="badge backdrop-blur-md">Machine Learning Powered</span>
+          <span class="badge backdrop-blur-md">Country-Based Pricing</span>
+          <span class="badge backdrop-blur-md">Real Dataset</span>
+        </div>
+
+        <p class="eyebrow hero-eyebrow">SMARTCAR VALUE PREDICTOR</p>
+
+        <h1 class="mt-5 max-w-3xl text-4xl font-black uppercase leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+  Predict the True Market Value of Your Car
+</h1>
+
+        <p class="mt-7 max-w-2xl text-base leading-7 text-slate-200 sm:text-xl">
+  AI-powered used car valuation system trained on real-world market data for Pakistan, India, and international pricing.
+</p>
+
+        <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+          <a href="{{ url_for('predict') }}" class="primary-btn">
+            Predict Price
+          </a>
+
+          <a href="{{ url_for('insights') }}" class="secondary-btn">
+            View Model Insights
+          </a>
+        </div>
+      </div>
+
+      <div class="hidden lg:block"></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-10">
+  <div class="mx-auto grid max-w-7xl gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+    <div class="stat-card"><span data-counter="{{ profile.dataset_rows_after_cleaning or profile.dataset_rows_original }}">0</span><p>Cars Analyzed</p></div>
+    <div class="stat-card"><span data-counter="{{ profile.total_brands }}">0</span><p>Brands Supported</p></div>
+    <div class="stat-card"><span data-counter="{{ best_accuracy|round(0, 'floor') }}">0</span><p>Best Model Accuracy %</p></div>
+    <div class="stat-card"><span data-counter="3">0</span><p>Supported Markets</p></div>
+  </div>
+</section>
+
+<section class="overflow-hidden py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mb-8 flex items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow">Brand Intelligence</p>
+        <h2 class="section-title">Brands detected from your dataset</h2>
+      </div>
+      <a href="{{ url_for('predict') }}" class="hidden text-sm font-semibold text-blue-300 hover:text-white sm:block">Start prediction →</a>
+    </div>
+    <div class="brand-marquee">
+  <div class="brand-track">
+    {% for brand in top_brands + top_brands %}
+      {% set brand_slug = brand|lower|replace(' ', '-')|replace('.', '')|replace('&', 'and') %}
+
+      {% if brand_slug == 'maruti' or brand_slug == 'maruti-suzuki' %}
+        {% set logo_file = 'maruti-suzuki.png' %}
+      {% elif brand_slug == 'mercedes' or brand_slug == 'mercedes-benz' or brand_slug == 'mercedesbenz' %}
+        {% set logo_file = 'mercedes-benz.png' %}
+      {% elif brand_slug == 'volksvagen' or brand_slug == 'volkswagen' %}
+        {% set logo_file = 'volkswagen.png' %}
+      {% elif brand_slug == 'sakoda' or brand_slug == 'skoda' %}
+        {% set logo_file = 'skoda.png' %}
+      {% else %}
+        {% set logo_file = brand_slug ~ '.png' %}
+      {% endif %}
+
+      <div class="brand-pill">
+        <span class="brand-pill-logo">
+          <img
+            src="{{ url_for('static', filename='images/brands/' ~ logo_file) }}"
+            alt="{{ brand }} logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          >
+          <b style="display:none;">{{ brand[:2].upper() }}</b>
+        </span>
+        {{ brand }}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <p class="eyebrow">Premium Features</p>
+    <h2 class="section-title">Built like a professional ML product</h2>
+    <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {% set features = [
+  ('🌍','Country-Based Price Prediction','The model switches target prices between PKR, INR, and USD based on selected market.','country-pricing.jpeg'),
+  ('📊','Real Dataset Training','The system cleans, maps, and learns from the uploaded Pakistani used-car dataset.','dataset-training.jpeg'),
+  ('🧠','Machine Learning Accuracy','Linear Regression, Random Forest, SVR, and Logistic Regression concepts are demonstrated.','ml-accuracy.jpeg'),
+  ('🚘','Smart Car Valuation','Brand, model, year, mileage, engine capacity, fuel, city, and assembly type are used.','smart-valuation.jpeg'),
+  ('🗄️','Secure Prediction History','Every prediction can be stored safely in a lightweight SQLite database.','prediction-history.jpeg'),
+  ('✨','Modern User Interface','Dark premium car website style with glass cards, glowing gradients, and animations.','modern-ui.jpeg')
+] %}
+
+{% for icon, title, text, bg_image in features %}
+<article
+  class="feature-card image-feature-card"
+  style="--feature-bg: url('{{ url_for('static', filename='images/features/' ~ bg_image) }}');"
+>
+  <div class="feature-icon">{{ icon }}</div>
+  <h3>{{ title }}</h3>
+  <p>{{ text }}</p>
+</article>
+{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <p class="eyebrow">Workflow</p>
+    <h2 class="section-title">From car details to market value</h2>
+    <div class="mt-10 grid gap-4 md:grid-cols-3 lg:grid-cols-6">
+      {% for step in ['Select Country','Choose Brand','Select Model','Enter Vehicle Details','ML Model Predicts Price','Get Final Market Value'] %}
+      <div class="workflow-step"><span>0{{ loop.index }}</span><p>{{ step }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="about" class="py-16">
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+    <div class="glass-panel p-8">
+      <p class="eyebrow">About The System</p>
+      <h2 class="section-title">Supervised learning for used-car valuation</h2>
+      <p class="mt-5 text-slate-300">
+        SMARTCAR VALUE PREDICTOR uses regression models to estimate used car prices based on brand, model, model year, mileage, fuel type, transmission, engine capacity, city, and assembly type.
+      </p>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {% for item in ['Data-driven prediction','Reduces human pricing bias','Supports three markets','University-level ML project quality'] %}
+      <div class="why-card">{{ item }}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="py-16 pb-24">
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[.9fr_1.1fr] lg:px-8">
+    <div>
+      <p class="eyebrow">Contact Us</p>
+      <h2 class="section-title">Need help presenting the project?</h2>
+      <p class="mt-5 text-slate-300">Send a message from the contact section. Messages are stored in SQLite for a complete production-style workflow.</p>
+    </div>
+    <form action="{{ url_for('contact') }}" method="post" class="glass-panel grid gap-4 p-6">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <input class="field" name="name" placeholder="Your name" required>
+        <input class="field" type="email" name="email" placeholder="Email address" required>
+      </div>
+      <input class="field" name="subject" placeholder="Subject" required>
+      <textarea class="field min-h-36" name="message" placeholder="Message" required></textarea>
+      <button class="primary-btn" type="submit">Submit Message</button>
+    </form>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 py-10">
+  <div class="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 text-sm text-slate-400 sm:px-6 lg:flex-row lg:px-8">
+    <p>© 2026 SMARTCAR VALUE PREDICTOR. University Machine Learning Project.</p>
+    <p>Flask • Tailwind CSS • SQLite • Scikit-learn • Joblib</p>
+  </div>
+</footer>
+{% endblock %}

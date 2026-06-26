@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Prediction Result | SMARTCAR VALUE PREDICTOR{% endblock %}
+
+{% block content %}
+
+<section class="result-video-section relative overflow-hidden">
+  <video
+    class="result-bg-video"
+    autoplay
+    muted
+    playsinline
+    preload="auto"
+  >
+    <source src="{{ url_for('static', filename='videos/result-car-animation.mp4') }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div class="result-video-overlay"></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex min-h-[620px] items-end justify-center pb-16 pt-20 text-center">
+      <div class="result-price-reveal max-w-5xl">
+        <p class="eyebrow justify-center text-blue-200">Prediction Complete</p>
+
+        <h1 class="mt-3 text-3xl font-black uppercase text-white sm:text-5xl">
+  Your car value is ready
+</h1>
+
+        <div class="mt-10">
+          <p class="eyebrow justify-center text-blue-200">Estimated Market Value</p>
+
+          <h2 class="mt-4 text-4xl font-black uppercase tracking-tight text-white sm:text-6xl lg:text-7xl">
+  {{ formatted_price }}
+</h2>
+
+          <p class="mt-5 text-lg text-slate-200 sm:text-xl">
+  Predicted Category:
+  <strong class="text-white">{{ prediction.price_category }}</strong>
+</p>
+        </div>
+
+        <div class="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+          <a href="{{ url_for('predict') }}" class="primary-btn">Predict Another Car</a>
+          <a href="{{ url_for('insights') }}" class="secondary-btn">View Model Insights</a>
+          <a href="{{ url_for('index') }}" class="secondary-btn">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-14 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <div class="grid gap-8 lg:grid-cols-[1.1fr_.9fr]">
+      <section class="glass-panel p-6 sm:p-8">
+        <div class="mb-6 flex items-center justify-between gap-4">
+          <div>
+            <p class="eyebrow">Vehicle Summary</p>
+            <h2 class="text-3xl font-black text-white">
+              {{ prediction.brand }} {{ prediction.model }}
+            </h2>
+          </div>
+
+          <span class="rounded-full border border-blue-300/20 bg-blue-500/10 px-4 py-2 text-sm text-blue-100">
+            {{ markets[prediction.country].label }}
+          </span>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          {% set details = [
+            ('Country', markets[prediction.country].label),
+            ('Currency', prediction.currency),
+            ('Brand', prediction.brand),
+            ('Model', prediction.model),
+            ('Year', prediction.year),
+            ('Mileage', '{:,} KM'.format(prediction.mileage)),
+            ('Fuel Type', prediction.fuel_type),
+            ('Transmission', prediction.transmission),
+            ('Engine Capacity', '{} CC'.format(prediction.engine_capacity)),
+            ('City', prediction.city),
+            ('Assembly Type', prediction.assembly_type),
+            ('Condition', prediction.condition)
+          ] %}
+
+          {% for label, value in details %}
+          <div class="summary-item">
+            <span>{{ label }}</span>
+            <strong>{{ value }}</strong>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="mt-6 rounded-3xl border border-white/10 bg-white/[.03] p-5">
+          <span class="text-xs uppercase tracking-[.2em] text-slate-400">Owner Remarks</span>
+          <p class="mt-2 text-slate-200">
+            {{ prediction.remarks or 'No remarks added.' }}
+          </p>
+        </div>
+
+        <div class="mt-6 rounded-3xl border border-blue-300/20 bg-blue-500/10 p-5 text-sm text-blue-100">
+          Color, condition, remarks, and image are displayed for user experience only and are not used by the ML model.
+        </div>
+      </section>
+
+      <aside class="space-y-8">
+        <div class="glass-panel p-6">
+          <p class="eyebrow">Visual Details</p>
+
+          <div class="mt-5 flex items-center gap-4">
+            <span class="color-preview" style="background: {{ color_map.get(prediction.color, '#64748B') }};"></span>
+
+            <div>
+              <p class="text-sm text-slate-400">Selected Color</p>
+              <h3 class="text-xl font-bold text-white">{{ prediction.color }}</h3>
+            </div>
+          </div>
+
+          {% if prediction.image_path %}
+          <img
+            class="mt-6 h-64 w-full rounded-3xl border border-white/10 object-cover"
+            src="{{ url_for('static', filename=prediction.image_path) }}"
+            alt="Uploaded car image"
+          >
+          {% else %}
+          <div class="mt-6 grid h-64 place-items-center rounded-3xl border border-dashed border-white/15 bg-white/[.03] text-slate-400">
+            No image uploaded
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="glass-panel p-6">
+          <p class="eyebrow">Model Snapshot</p>
+
+          <h3 class="mt-2 text-2xl font-black text-white">
+            {{ metrics.best_regression_model or 'Model' }}
+          </h3>
+
+          <div class="mt-5 grid gap-3">
+            <div class="mini-metric">
+              <span>R² Score</span>
+              <strong>{{ '%.4f'|format(metrics.best_r2_score or 0) }}</strong>
+            </div>
+
+            <div class="mini-metric">
+              <span>Currency Target</span>
+              <strong>{{ prediction.currency }}</strong>
+            </div>
+
+            <div class="mini-metric">
+              <span>Predicted At</span>
+              <strong>{{ prediction.created_at }}</strong>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

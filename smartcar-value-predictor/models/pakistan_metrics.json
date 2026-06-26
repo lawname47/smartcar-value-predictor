@@ -1,0 +1,90 @@
+{
+  "market": "pakistan",
+  "market_label": "Pakistan",
+  "currency": "PKR",
+  "target_column": "price_pkr",
+  "rows_after_cleaning": 4546,
+  "training_rows": 3636,
+  "testing_rows": 910,
+  "train_test_split": "80/20",
+  "features_used": [
+    "brand",
+    "model",
+    "year",
+    "mileage",
+    "fuel_type",
+    "transmission",
+    "engine_capacity",
+    "city",
+    "assembly_type"
+  ],
+  "number_of_brands": 9,
+  "number_of_models": 40,
+  "best_regression_model": "Linear Regression",
+  "best_r2_score": 0.9292657288273638,
+  "regression_models": [
+    {
+      "model": "Linear Regression",
+      "r2_score": 0.9292657288273638,
+      "mae": 685831.8338336796,
+      "rmse": 955992.4000847758
+    },
+    {
+      "model": "Random Forest Regressor",
+      "r2_score": 0.9235618234635916,
+      "mae": 594167.1721929708,
+      "rmse": 993790.0800993788
+    },
+    {
+      "model": "Support Vector Regression",
+      "r2_score": -0.04784909966152928,
+      "mae": 2700573.0503540114,
+      "rmse": 3679500.535949769
+    }
+  ],
+  "logistic_regression": {
+    "accuracy": 0.8516483516483516,
+    "precision_weighted": 0.852237535699892,
+    "recall_weighted": 0.8516483516483516,
+    "f1_weighted": 0.8516961191907765,
+    "labels": [
+      "Budget Car",
+      "Luxury Car",
+      "Mid-Range Car",
+      "Premium Car"
+    ],
+    "confusion_matrix": [
+      [
+        205,
+        3,
+        20,
+        1
+      ],
+      [
+        0,
+        209,
+        0,
+        18
+      ],
+      [
+        15,
+        3,
+        178,
+        31
+      ],
+      [
+        0,
+        21,
+        23,
+        183
+      ]
+    ]
+  },
+  "price_categories": [
+    "Budget Car",
+    "Luxury Car",
+    "Mid-Range Car",
+    "Premium Car"
+  ],
+  "note": "Linear Regression, Random Forest, and SVR predict exact prices. Logistic Regression predicts Budget, Mid-Range, Premium, or Luxury category."
+}

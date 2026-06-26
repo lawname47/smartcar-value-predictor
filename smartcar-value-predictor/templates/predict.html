@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+{% block title %}Predict Car Price | SMARTCAR VALUE PREDICTOR{% endblock %}
+
+{% block content %}
+<section class="py-14 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mb-10 max-w-3xl">
+      <p class="eyebrow">Prediction Studio</p>
+      <h1 class="mt-3 text-4xl font-black uppercase tracking-tight text-white sm:text-6xl">
+        Select market first, then predict value.
+      </h1>
+      <p class="mt-5 text-slate-300">
+        The model loads the correct price target according to the selected country or region.
+      </p>
+    </div>
+
+    <form id="predictionForm" action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data" class="space-y-10">
+      <input type="hidden" name="country" id="countryInput">
+      <input type="hidden" name="brand" id="brandInput">
+      <input type="hidden" name="fuel_type" id="fuelInput">
+      <input type="hidden" name="transmission" id="transmissionInput">
+      <input type="hidden" name="assembly_type" id="assemblyInput">
+      <input type="hidden" name="color" id="colorInput">
+      <input type="hidden" name="condition" id="conditionInput">
+
+      <section id="marketSection" class="glass-panel p-6 sm:p-8">
+        <div class="mb-6 flex items-end justify-between gap-4">
+          <div>
+            <p class="eyebrow">Step 1</p>
+            <h2 class="text-3xl font-black text-white">Select Your Market</h2>
+          </div>
+          <span class="rounded-full border border-blue-300/20 bg-blue-500/10 px-4 py-2 text-xs text-blue-100">
+            Required before prediction
+          </span>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-3">
+          {% for key, market in markets.items() %}
+          <button type="button" class="market-card" data-market="{{ key }}">
+            {% set market_key = key|lower %}
+
+            {% if 'pakistan' in market_key %}
+              <img
+                src="{{ url_for('static', filename='images/markets/pakistan-flag-icon.png') }}"
+                alt="Pakistan Flag"
+                class="mb-5 h-16 w-16 rounded-full object-cover shadow-lg shadow-blue-500/20 ring-1 ring-white/10"
+              >
+            {% elif 'india' in market_key %}
+              <img
+                src="{{ url_for('static', filename='images/markets/india-flag-icon.png') }}"
+                alt="India Flag"
+                class="mb-5 h-16 w-16 rounded-full object-cover shadow-lg shadow-blue-500/20 ring-1 ring-white/10"
+              >
+            {% else %}
+              <img
+                src="{{ url_for('static', filename='images/markets/international-globe-icon.png') }}"
+                alt="International Market"
+                class="mb-5 h-16 w-16 rounded-full object-cover shadow-lg shadow-blue-500/20 ring-1 ring-white/10"
+              >
+            {% endif %}
+
+            <strong>{{ market.label }}</strong>
+            <small>{{ market.currency }} price prediction</small>
+          </button>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section id="formSection" class="hidden space-y-8">
+        <div class="glass-panel p-6 sm:p-8">
+          <div class="mb-6">
+            <p class="eyebrow">Step 2</p>
+            <h2 class="text-3xl font-black text-white">Choose Brand</h2>
+            <p class="mt-3 text-sm text-slate-400">
+              Brand cards are generated from the uploaded dataset. Select one brand to load its available models.
+            </p>
+          </div>
+
+          <div id="brandCarousel" class="brand-carousel"></div>
+          <p id="brandError" class="mt-3 hidden text-sm text-red-300">Please select a brand.</p>
+        </div>
+
+        <div class="grid gap-8 lg:grid-cols-[1.15fr_.85fr]">
+          <div class="glass-panel p-6 sm:p-8">
+            <div class="mb-6">
+              <p class="eyebrow">Step 3</p>
+              <h2 class="text-3xl font-black text-white">Required Vehicle Details</h2>
+            </div>
+
+            <div class="grid gap-5 md:grid-cols-2">
+              <label class="field-label">
+                Model
+                <select id="modelSelect" name="model" class="field mt-2" required>
+                  <option value="">Select brand first</option>
+                </select>
+              </label>
+
+              <label class="field-label">
+                Model Year
+                <input class="field mt-2" type="number" name="year" min="1990" max="2026" placeholder="2020" required>
+              </label>
+
+              <label class="field-label">
+                Mileage / KM Driven
+                <input class="field mt-2" type="number" name="mileage" min="1" placeholder="55000" required>
+              </label>
+
+              <label class="field-label">
+                Engine Capacity CC
+                <input class="field mt-2" type="number" name="engine_capacity" min="1" placeholder="1300" required>
+              </label>
+
+              <label class="field-label">
+                City
+                <select id="citySelect" name="city" class="field mt-2" required>
+                  <option value="">Select market first</option>
+                </select>
+              </label>
+
+              <div></div>
+            </div>
+
+            <div class="mt-8 space-y-8">
+              <div>
+                <h3 class="mb-4 text-sm font-black uppercase tracking-[.2em] text-slate-300">
+                  Fuel Type
+                </h3>
+                <div id="fuelCards" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5"></div>
+              </div>
+
+              <div>
+                <h3 class="mb-4 text-sm font-black uppercase tracking-[.2em] text-slate-300">
+                  Transmission
+                </h3>
+                <div id="transmissionCards" class="grid gap-3 sm:grid-cols-2"></div>
+              </div>
+
+              <div>
+                <h3 class="mb-4 text-sm font-black uppercase tracking-[.2em] text-slate-300">
+                  Assembly Type
+                </h3>
+                <div id="assemblyCards" class="grid gap-3 sm:grid-cols-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="space-y-8">
+            <div class="glass-panel p-6">
+              <p class="eyebrow">Optional Details</p>
+              <h3 class="mt-2 text-2xl font-black text-white">Enhance Result Card</h3>
+              <p class="mt-3 text-sm text-blue-100/80">
+                Additional details are collected for enhanced user experience and future improvements.
+                They are not currently used by the prediction model.
+              </p>
+            </div>
+
+            <div class="glass-panel p-6">
+              <h3 class="mb-4 text-sm font-black uppercase tracking-[.2em] text-slate-300">
+                Car Color Palette
+              </h3>
+
+              <div id="colorPalette" class="grid grid-cols-5 gap-3">
+                {% for name, value in color_map.items() %}
+                <button
+                  type="button"
+                  class="color-choice"
+                  data-color="{{ name }}"
+                  title="{{ name }}"
+                  style="background: {{ value }};"
+                ></button>
+                {% endfor %}
+              </div>
+
+              <p id="selectedColorText" class="mt-4 text-sm text-slate-400">
+                No color selected
+              </p>
+            </div>
+
+            <div class="glass-panel p-6">
+              <h3 class="mb-4 text-sm font-black uppercase tracking-[.2em] text-slate-300">
+                Car Condition
+              </h3>
+
+              <div class="grid gap-3 sm:grid-cols-2">
+                {% for condition in ['Excellent','Good','Fair','Needs Work'] %}
+                <button
+                  type="button"
+                  class="select-card"
+                  data-target="conditionInput"
+                  data-value="{{ condition }}"
+                >
+                  {{ condition }}
+                </button>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="glass-panel p-6">
+              <label class="field-label">
+                Owner Remarks
+                <textarea
+                  class="field mt-2 min-h-28"
+                  name="remarks"
+                  placeholder="Example: single owner, neat interior, maintained regularly..."
+                ></textarea>
+              </label>
+
+              <label class="field-label mt-5 block">
+                Image Upload
+                <input id="imageInput" class="field mt-2" type="file" name="image" accept="image/*">
+              </label>
+
+              <img
+                id="imagePreview"
+                class="mt-4 hidden h-44 w-full rounded-2xl object-cover"
+                alt="Uploaded car preview"
+              >
+            </div>
+          </aside>
+        </div>
+
+        <div class="flex flex-col items-center justify-between gap-4 rounded-3xl border border-blue-300/20 bg-blue-500/10 p-5 sm:flex-row">
+          <p class="text-sm text-blue-100">
+            Only Brand, Model, Year, Mileage, Fuel Type, Transmission, Engine Capacity, City, and Assembly Type are passed to the ML model.
+          </p>
+
+          <button class="primary-btn" type="submit">
+            Predict Final Price
+          </button>
+        </div>
+      </section>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.featureOptions = {{ feature_options|tojson }};
+</script>
+{% endblock %}

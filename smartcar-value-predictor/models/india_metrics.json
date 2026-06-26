@@ -1,0 +1,90 @@
+{
+  "market": "india",
+  "market_label": "India",
+  "currency": "INR",
+  "target_column": "price_inr",
+  "rows_after_cleaning": 4069,
+  "training_rows": 3255,
+  "testing_rows": 814,
+  "train_test_split": "80/20",
+  "features_used": [
+    "brand",
+    "model",
+    "year",
+    "mileage",
+    "fuel_type",
+    "transmission",
+    "engine_capacity",
+    "city",
+    "assembly_type"
+  ],
+  "number_of_brands": 10,
+  "number_of_models": 54,
+  "best_regression_model": "Linear Regression",
+  "best_r2_score": 0.922624581708744,
+  "regression_models": [
+    {
+      "model": "Linear Regression",
+      "r2_score": 0.922624581708744,
+      "mae": 189685.703391705,
+      "rmse": 276140.07131020044
+    },
+    {
+      "model": "Random Forest Regressor",
+      "r2_score": 0.9204022087274529,
+      "mae": 176248.49163341746,
+      "rmse": 280077.638624482
+    },
+    {
+      "model": "Support Vector Regression",
+      "r2_score": -0.050882254400766325,
+      "mae": 660624.6557912854,
+      "rmse": 1017665.2780293982
+    }
+  ],
+  "logistic_regression": {
+    "accuracy": 0.8255528255528255,
+    "precision_weighted": 0.8269029935464524,
+    "recall_weighted": 0.8255528255528255,
+    "f1_weighted": 0.8253825912635779,
+    "labels": [
+      "Budget Car",
+      "Luxury Car",
+      "Mid-Range Car",
+      "Premium Car"
+    ],
+    "confusion_matrix": [
+      [
+        176,
+        0,
+        28,
+        0
+      ],
+      [
+        0,
+        191,
+        0,
+        12
+      ],
+      [
+        21,
+        3,
+        156,
+        24
+      ],
+      [
+        0,
+        19,
+        35,
+        149
+      ]
+    ]
+  },
+  "price_categories": [
+    "Budget Car",
+    "Luxury Car",
+    "Mid-Range Car",
+    "Premium Car"
+  ],
+  "note": "Linear Regression, Random Forest, and SVR predict exact prices. Logistic Regression predicts Budget, Mid-Range, Premium, or Luxury category."
+}

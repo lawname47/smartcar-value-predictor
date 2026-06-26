@@ -1,0 +1,350 @@
+{
+  "pakistan": {
+    "brands": [
+      "Changan",
+      "DFSK",
+      "Honda",
+      "Hyundai",
+      "Kia",
+      "MG",
+      "Proton",
+      "Suzuki",
+      "Toyota"
+    ],
+    "brand_models": {
+      "Changan": [
+        "Alsvin",
+        "Karvaan",
+        "Oshan X7"
+      ],
+      "DFSK": [
+        "Glory 580",
+        "Prince Pearl"
+      ],
+      "Honda": [
+        "Accord",
+        "BR-V",
+        "City",
+        "Civic",
+        "Vezel"
+      ],
+      "Hyundai": [
+        "Elantra",
+        "Santro",
+        "Sonata",
+        "Tucson"
+      ],
+      "Kia": [
+        "Carnival",
+        "Picanto",
+        "Sorento",
+        "Sportage",
+        "Stonic"
+      ],
+      "MG": [
+        "HS",
+        "ZS",
+        "ZS EV"
+      ],
+      "Proton": [
+        "Saga",
+        "X70"
+      ],
+      "Suzuki": [
+        "Alto",
+        "Bolan",
+        "Ciaz",
+        "Cultus",
+        "Mehran",
+        "Ravi",
+        "Swift",
+        "WagonR"
+      ],
+      "Toyota": [
+        "Aqua",
+        "Corolla",
+        "Corolla Altis",
+        "Fortuner",
+        "Hilux",
+        "Prius",
+        "Vitz",
+        "Yaris"
+      ]
+    },
+    "fuel_types": [
+      "CNG",
+      "Diesel",
+      "Electric",
+      "Hybrid",
+      "Petrol"
+    ],
+    "transmissions": [
+      "Automatic",
+      "Manual"
+    ],
+    "cities": [
+      "Faisalabad",
+      "Islamabad",
+      "Karachi",
+      "Lahore",
+      "Multan",
+      "Peshawar",
+      "Quetta",
+      "Rawalpindi",
+      "Sialkot"
+    ],
+    "assembly_types": [
+      "Imported",
+      "Local"
+    ],
+    "years": [
+      2005,
+      2025
+    ]
+  },
+  "india": {
+    "brands": [
+      "Honda",
+      "Hyundai",
+      "Kia",
+      "Mahindra",
+      "Maruti Suzuki",
+      "Renault",
+      "Skoda",
+      "Tata",
+      "Toyota",
+      "Volkswagen"
+    ],
+    "brand_models": {
+      "Honda": [
+        "Amaze",
+        "City",
+        "Civic",
+        "Jazz",
+        "WR-V"
+      ],
+      "Hyundai": [
+        "Creta",
+        "Elantra",
+        "Tucson",
+        "Venue",
+        "Verna",
+        "i10",
+        "i20"
+      ],
+      "Kia": [
+        "Carens",
+        "Seltos",
+        "Sonet"
+      ],
+      "Mahindra": [
+        "Bolero",
+        "Marazzo",
+        "Scorpio",
+        "Thar",
+        "XUV300",
+        "XUV700"
+      ],
+      "Maruti Suzuki": [
+        "Alto",
+        "Baleno",
+        "Brezza",
+        "Celerio",
+        "Ciaz",
+        "Dzire",
+        "Ertiga",
+        "Swift",
+        "WagonR"
+      ],
+      "Renault": [
+        "Duster",
+        "Kiger",
+        "Kwid",
+        "Triber"
+      ],
+      "Skoda": [
+        "Kushaq",
+        "Octavia",
+        "Rapid",
+        "Superb"
+      ],
+      "Tata": [
+        "Altroz",
+        "Harrier",
+        "Nexon",
+        "Punch",
+        "Safari",
+        "Tiago",
+        "Tigor"
+      ],
+      "Toyota": [
+        "Camry",
+        "Fortuner",
+        "Glanza",
+        "Innova",
+        "Urban Cruiser"
+      ],
+      "Volkswagen": [
+        "Polo",
+        "Taigun",
+        "Vento",
+        "Virtus"
+      ]
+    },
+    "fuel_types": [
+      "CNG",
+      "Diesel",
+      "Electric",
+      "Hybrid",
+      "Petrol"
+    ],
+    "transmissions": [
+      "Automatic",
+      "Manual"
+    ],
+    "cities": [
+      "Ahmedabad",
+      "Bangalore",
+      "Chennai",
+      "Delhi",
+      "Hyderabad",
+      "Jaipur",
+      "Kolkata",
+      "Mumbai",
+      "Pune"
+    ],
+    "assembly_types": [
+      "Imported",
+      "Local"
+    ],
+    "years": [
+      2005,
+      2025
+    ]
+  },
+  "international": {
+    "brands": [
+      "Audi",
+      "BMW",
+      "Ford",
+      "Mercedes-Benz",
+      "Mini",
+      "Peugeot",
+      "Renault",
+      "Skoda",
+      "Volkswagen",
+      "Volvo"
+    ],
+    "brand_models": {
+      "Audi": [
+        "A3",
+        "A4",
+        "A6",
+        "A8",
+        "Q3",
+        "Q5",
+        "Q7",
+        "TT"
+      ],
+      "BMW": [
+        "1 Series",
+        "3 Series",
+        "320i",
+        "5 Series",
+        "520d",
+        "7 Series",
+        "X1",
+        "X3",
+        "X5"
+      ],
+      "Ford": [
+        "EcoSport",
+        "Fiesta",
+        "Focus",
+        "Kuga",
+        "Mondeo"
+      ],
+      "Mercedes-Benz": [
+        "A-Class",
+        "C-Class",
+        "C180",
+        "E-Class",
+        "E200",
+        "GLA",
+        "GLC",
+        "GLE",
+        "S-Class"
+      ],
+      "Mini": [
+        "Clubman",
+        "Cooper",
+        "Countryman"
+      ],
+      "Peugeot": [
+        "208",
+        "3008",
+        "308",
+        "5008"
+      ],
+      "Renault": [
+        "Captur",
+        "Clio",
+        "Kadjar",
+        "Megane"
+      ],
+      "Skoda": [
+        "Fabia",
+        "Karoq",
+        "Kodiaq",
+        "Octavia",
+        "Scala",
+        "Superb"
+      ],
+      "Volkswagen": [
+        "Golf",
+        "Jetta",
+        "Passat",
+        "Polo",
+        "T-Roc",
+        "Tiguan"
+      ],
+      "Volvo": [
+        "S60",
+        "S90",
+        "XC40",
+        "XC60",
+        "XC90"
+      ]
+    },
+    "fuel_types": [
+      "CNG",
+      "Diesel",
+      "Electric",
+      "Hybrid",
+      "Petrol"
+    ],
+    "transmissions": [
+      "Automatic",
+      "Manual"
+    ],
+    "cities": [
+      "Amsterdam",
+      "Berlin",
+      "Brussels",
+      "London",
+      "Madrid",
+      "Paris",
+      "Rome",
+      "Vienna",
+      "Zurich"
+    ],
+    "assembly_types": [
+      "Imported",
+      "Local"
+    ],
+    "years": [
+      2005,
+      2025
+    ]
+  }
+}

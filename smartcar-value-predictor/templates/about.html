@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}About | SMARTCAR VALUE PREDICTOR{% endblock %}
+{% block content %}
+<section class="py-16 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-[.9fr_1.1fr]">
+      <div>
+        <p class="eyebrow">About The Project</p>
+        <h1 class="mt-4 text-5xl font-black uppercase text-white sm:text-6xl">Intelligent car price prediction system</h1>
+        <p class="mt-6 text-lg leading-8 text-slate-300">This application uses supervised machine learning to estimate the market value of used cars. It is designed for a university machine learning project and demonstrates data preprocessing, regression, classification, model evaluation, Flask integration, and a professional responsive frontend.</p>
+      </div>
+      <div class="glass-panel p-8">
+        <h2 class="text-3xl font-black text-white">ML Concepts Used</h2>
+        <div class="mt-6 space-y-4">
+          <div class="concept-card"><strong>Linear Regression</strong><p>Predicts exact numeric car price using a linear relationship between features and price.</p></div>
+          <div class="concept-card"><strong>Random Forest Regressor</strong><p>Compares an ensemble regression model for improved accuracy and nonlinear relationships.</p></div>
+          <div class="concept-card"><strong>Support Vector Regression / SVM</strong><p>Predicts exact car price using support vector machine regression.</p></div>
+          <div class="concept-card"><strong>Logistic Regression</strong><p>Classifies cars into Budget, Mid-Range, Premium, or Luxury category.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 grid gap-5 md:grid-cols-3">
+      <div class="feature-card"><div class="feature-icon">🧹</div><h3>Preprocessing</h3><p>Missing values, duplicate records, column mapping, numerical scaling, and categorical encoding are handled before training.</p></div>
+      <div class="feature-card"><div class="feature-icon">🏁</div><h3>Country Workflow</h3><p>Pakistan uses PKR, India uses INR, and Europe / International uses USD prediction targets.</p></div>
+      <div class="feature-card"><div class="feature-icon">🗃️</div><h3>SQLite Storage</h3><p>Predictions, users, and contact messages are stored in SQLite for a complete full-stack project workflow.</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

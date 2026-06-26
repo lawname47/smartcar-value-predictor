@@ -1,0 +1,39 @@
+{
+  "dataset_rows_original": 12000,
+  "dataset_rows_after_cleaning": 12000,
+  "detected_column_mapping": {
+    "region": "Region",
+    "brand": "Brand",
+    "model": "Model",
+    "year": "Model_Year",
+    "mileage": "Mileage_KM_Driven",
+    "fuel_type": "Fuel_Type",
+    "transmission": "Transmission_Type",
+    "engine_capacity": "Engine_Capacity_CC",
+    "city": "City",
+    "assembly_type": "Assembly_Type",
+    "condition": "Car_Condition",
+    "price_pkr": "Car_Price_PKR",
+    "price_inr": "Car_Price_INR",
+    "price_usd": "Car_Price_USD"
+  },
+  "total_brands": 22,
+  "total_models": 141,
+  "supported_markets": [
+    "pakistan",
+    "india",
+    "international"
+  ],
+  "fuel_types": [
+    "CNG",
+    "Diesel",
+    "Electric",
+    "Hybrid",
+    "Petrol"
+  ],
+  "transmissions": [
+    "Automatic",
+    "Manual"
+  ],
+  "best_accuracy_hint": 93.88
+}
